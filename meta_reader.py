@@ -6,7 +6,6 @@ from prompt_toolkit import PromptSession
 from prompt_toolkit.completion import Completer, Completion, PathCompleter, WordCompleter
 
 def dms_to_dd(dms, ref):
-    """Convert DMS to decimal degrees."""
     try:
         parts = str(dms).replace('[','').replace(']','').split(',')
         deg = float(parts[0])
@@ -20,7 +19,6 @@ def dms_to_dd(dms, ref):
         return None
 
 def extract_decimal_gps(meta):
-    """Return decimal Latitude and Longitude if available."""
     lat = meta.get("GPSLatitude")
     lat_ref = meta.get("GPSLatitudeRef")
     lon = meta.get("GPSLongitude")
@@ -70,7 +68,6 @@ class ImageMetadata:
         return out
 
 class MyCompleter(Completer):
-    """Dynamic completer: commands + path after 'add'."""
     COMMANDS = ['add', 'show', 'save', 'exit', 'help']
 
     def __init__(self):
