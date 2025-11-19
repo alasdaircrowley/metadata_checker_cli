@@ -1,0 +1,2 @@
+pip freeze > requirements.txt
+prompt_toolkit==3.0.41
